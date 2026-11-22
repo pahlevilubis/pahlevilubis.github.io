@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="id" data-lang="id">
+<head>
+<meta charset="utf-8">
+<script>
+  // Pilih bahasa sebelum halaman tampil: ?lang=en / ?lang=id, lalu pilihan terakhir, default Indonesia
+  (function () {
+    var l = "id";
+    try {
+      var q = new URLSearchParams(location.search).get("lang");
+      if (q === "en" || q === "id") { l = q; localStorage.setItem("lang", q); }
+      else { var s = localStorage.getItem("lang"); if (s === "en" || s === "id") l = s; }
+    } catch (e) {}
+    document.documentElement.dataset.lang = l;
+    document.documentElement.lang = l;
+  })();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pahlevi Lubis | AS400 untuk perbankan</title>
+<meta name="description" content="Portofolio Pahlevi Lubis: berpengalaman di AS400 untuk perbankan sejak 2007, dan pembuat aplikasi Android dan Windows.">
+
+<!-- Pratinjau link saat dibagikan di WhatsApp / LinkedIn.
+     Pastikan "pahlevilubis" di 2 baris og:url dan og:image sama dengan username GitHub kamu. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pahlevi Lubis | AS400 untuk perbankan">
+<meta property="og:description" content="AS400 untuk perbankan sejak 2007. AS400 banking experience since 2007.">
+<meta property="og:url" content="https://pahlevilubis.github.io/">
+<meta property="og:image" content="https://pahlevilubis.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#06120c">
+
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --paper: #edf0ec;
+    --paper-2: #dfe5df;
+    --ink: #12201a;
+    --ink-2: #4a5a52;
+    --line: #c5cec7;
+    --link: #0e6b5c;
+    --screen: #06120c;
+    --phos: #46e07a;
+    --phos-dim: #2c9a52;
+    --hi: #eef5ee;
+    --cyan: #6fd6de;
+    --bezel: #cfcbbf;
+    --bezel-2: #b9b4a6;
+
+    --sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace;
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html[data-lang="en"] [data-l="id"], html[data-lang="id"] [data-l="en"] { display: none !important; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--link); }
+  :focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 4px; }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Hero: terminal 5250 ---------- */
+  .hero { padding: 40px 20px 56px; }
+
+  .terminal {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: linear-gradient(var(--bezel), var(--bezel-2));
+    border-radius: 22px;
+    padding: 22px 22px 14px;
+    box-shadow: 0 1px 0 #fff inset, 0 30px 60px -30px rgba(18, 32, 26, .45);
+  }
+
+  .screen {
+    background: var(--screen);
+    border-radius: 12px;
+    padding: 22px 30px 18px;
+    color: var(--phos);
+    font-family: var(--mono);
+    font-size: clamp(13px, 1.55vw, 16.5px);
+    line-height: 1.75;
+    text-shadow: 0 0 6px rgba(70, 224, 122, .35);
+    box-shadow: 0 0 0 2px #0d1f15 inset, 0 0 40px rgba(0, 0, 0, .6) inset;
+  }
+  .screen p { margin: 0; }
+  .c-hi { color: var(--hi); text-shadow: 0 0 6px rgba(238, 245, 238, .3); }
+  .c-cy { color: var(--cyan); text-shadow: 0 0 6px rgba(111, 214, 222, .3); }
+
+  .t-top { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; margin-bottom: 1.4em; }
+  .t-top > :last-child { text-align: right; }
+
+  .t-name {
+    margin: 0 0 .2em;
+    font-family: var(--mono);
+    font-weight: 600;
+    font-size: clamp(30px, 5.4vw, 54px);
+    line-height: 1.1;
+    letter-spacing: -.01em;
+  }
+  .t-role { max-width: 60ch; margin-bottom: 1.3em !important; }
+
+  .t-fields { margin: 0 0 1.4em; }
+  .t-fields div { display: grid; grid-template-columns: 19ch 1fr; }
+  .t-fields dt { white-space: nowrap; overflow: hidden; }
+  .t-fields dt::after { content: " . . . . . . . . . . . . . . . . . . . . :"; color: var(--phos-dim); }
+  .t-fields dd { margin: 0 0 0 1ch; }
+
+  .t-menu { list-style: none; margin: .3em 0 1.4em; padding: 0 0 0 5ch; }
+  .t-menu a {
+    color: var(--phos);
+    text-decoration: none;
+    display: inline-block;
+    padding: 0 .4ch;
+    margin-left: -.4ch;
+    border-radius: 2px;
+  }
+  .t-menu a:hover, .t-menu a:focus-visible {
+    background: var(--phos);
+    color: var(--screen);
+    text-shadow: none;
+    outline: none;
+  }
+
+  .t-cmd label { display: block; }
+  .t-prompt { display: flex; align-items: baseline; gap: 1ch; }
+  .t-prompt input {
+    flex: 0 1 30ch;
+    min-width: 0;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--phos);
+    color: var(--hi);
+    font: inherit;
+    caret-color: var(--phos);
+    padding: 0;
+    text-shadow: inherit;
+    border-radius: 0;
+  }
+  .t-prompt input:focus { outline: none; border-bottom-color: var(--hi); }
+  .t-msg { min-height: 1.75em; color: var(--hi); }
+
+  .t-keys { display: flex; flex-wrap: wrap; gap: .2em 3ch; color: var(--cyan); }
+  .t-keys button, .t-keys a {
+    font: inherit;
+    color: var(--cyan);
+    text-shadow: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .t-keys button:hover, .t-keys a:hover { text-decoration: underline; }
+
+  .t-foot { display: flex; justify-content: space-between; margin-top: 10px; padding: 0 6px; font-family: var(--mono); font-size: 12px; color: #6f6a5c; }
+  .t-led { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--phos); box-shadow: 0 0 6px var(--phos); margin-right: 8px; vertical-align: 0; }
+
+  /* Satu momen animasi: layar "dilukis" baris demi baris saat dibuka */
+  .paint > * { animation: paint .01s steps(1) both; animation-delay: calc(var(--i, 0) * 70ms + 150ms); }
+  @keyframes paint { from { visibility: hidden; } to { visibility: visible; } }
+  @media (prefers-reduced-motion: reduce) { .paint > * { animation: none; } }
+
+  /* ---------- Bagian umum ---------- */
+  section { padding: 88px 0; scroll-margin-top: 16px; }
+  h2 {
+    font-size: clamp(30px, 4vw, 42px);
+    line-height: 1.15;
+    letter-spacing: -.015em;
+    font-weight: 600;
+    margin: 0 0 .4em;
+  }
+  .lede { font-size: 19px; color: var(--ink-2); max-width: 62ch; margin: 0 0 56px; }
+
+  /* ---------- Aplikasi ---------- */
+  .app-feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 56px;
+    align-items: center;
+    margin-bottom: 72px;
+  }
+  .app-feature.flip .stage { order: 2; }
+
+  .app-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 64px 48px;
+    padding-top: 64px;
+    border-top: 1px solid var(--line);
+  }
+
+  .stage {
+    margin: 0;
+    background: var(--paper-2);
+    border-radius: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 24px;
+    min-height: 460px;
+  }
+  .app-grid .stage { min-height: 0; height: 530px; padding: 24px; margin-bottom: 26px; }
+
+  .app h3 { font-size: 28px; line-height: 1.2; margin: 0 0 4px; font-weight: 600; letter-spacing: -.01em; }
+  .app .meta { color: var(--ink-2); font-size: 15px; margin: 0 0 14px; }
+  .app .desc { margin: 0 0 14px; max-width: 52ch; }
+  .feats { margin: 0 0 22px; padding-left: 1.1em; max-width: 52ch; }
+  .feats li { margin: 2px 0; }
+  .feats li::marker { color: var(--phos-dim); }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font: 500 15px/1 var(--sans);
+    padding: 12px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+    background: transparent;
+    cursor: pointer;
+  }
+  .btn:hover { background: rgba(18, 32, 26, .06); }
+  .btn-primary { background: var(--ink); color: var(--paper); }
+  .btn-primary:hover { background: #24372e; }
+  .btn svg { width: 16px; height: 16px; flex: none; }
+
+  /* ---------- Bingkai perangkat ---------- */
+  .phone {
+    position: relative;
+    width: 214px;
+    aspect-ratio: 9 / 19;
+    border: 9px solid var(--ink);
+    border-radius: 34px;
+    background: #f7f9f6;
+    overflow: hidden;
+    box-shadow: 0 24px 40px -24px rgba(18, 32, 26, .55);
+  }
+  .phone::before {
+    content: "";
+    position: absolute;
+    top: 7px; left: 50%;
+    width: 9px; height: 9px;
+    margin-left: -4.5px;
+    border-radius: 50%;
+    background: var(--ink);
+    z-index: 3;
+  }
+  .laptop { width: min(100%, 400px); }
+  .laptop-screen {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    border: 10px solid var(--ink);
+    border-bottom-width: 14px;
+    border-radius: 12px 12px 0 0;
+    background: #f7f9f6;
+    overflow: hidden;
+  }
+  .laptop-base { height: 12px; margin: 0 -22px; background: linear-gradient(#9aa39d, #7c857f); border-radius: 0 0 12px 12px; }
+
+  /* Screenshot asli menutupi ilustrasi kalau filenya ada di folder img/ */
+  .shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; z-index: 2; background: #f7f9f6; }
+
+  /* ---------- Ilustrasi mini tiap aplikasi ---------- */
+  .ui { position: absolute; inset: 0; padding: 26px 12px 12px; font-family: var(--sans); font-size: 10px; line-height: 1.35; color: var(--ink); }
+  .ui p { margin: 0; }
+  .u-sm { color: var(--ink-2); font-size: 9px; }
+  .u-big { font-size: 19px; font-weight: 700; letter-spacing: -.02em; margin: 2px 0 10px !important; }
+  .u-card { background: #fff; border-radius: 10px; padding: 9px; margin-bottom: 8px; box-shadow: 0 1px 0 var(--line); }
+
+  .u-stack { display: flex; height: 8px; border-radius: 4px; overflow: hidden; margin: 6px 0 2px; }
+  .u-stack i { width: var(--w); background: var(--c); }
+  .u-list { list-style: none; margin: 0; padding: 0; }
+  .u-list li { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #e6ebe6; }
+  .u-list li:last-child { border-bottom: 0; }
+  .u-list small { display: block; color: var(--ink-2); font-size: 8.5px; }
+  .u-neg { color: #a5402d; font-weight: 600; }
+  .u-fab { position: absolute; right: 12px; bottom: 14px; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: var(--paper); display: grid; place-items: center; font-size: 18px; }
+
+  .u-pill { display: inline-block; font-size: 8.5px; padding: 2px 7px; border-radius: 10px; background: #dcefe2; color: #1d6b3a; margin-bottom: 8px; }
+  .u-bub { max-width: 84%; padding: 7px 9px; border-radius: 12px; margin-bottom: 7px; }
+  .u-bub.me { margin-left: auto; background: var(--ink); color: var(--paper); border-bottom-right-radius: 4px; }
+  .u-bub.ai { background: #fff; border-bottom-left-radius: 4px; box-shadow: 0 1px 0 var(--line); }
+  .u-skel { height: 5px; border-radius: 3px; background: #d4dcd5; margin: 4px 0; }
+  .u-input { position: absolute; left: 10px; right: 10px; bottom: 12px; display: flex; gap: 6px; align-items: center; }
+  .u-input span { flex: 1; height: 28px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px var(--line) inset; padding: 0 10px; display: flex; align-items: center; color: #8a978f; }
+  .u-mic { width: 28px; height: 28px; border-radius: 50%; background: var(--phos-dim); position: relative; }
+  .u-mic::after { content: ""; position: absolute; left: 11px; top: 7px; width: 6px; height: 11px; border-radius: 3px; background: #fff; }
+
+  .u-art {
+    aspect-ratio: 1;
+    border-radius: 12px;
+    margin: 6px 4px 14px;
+    background:
+      radial-gradient(circle at 50% 50%, var(--phos) 0 9%, var(--ink) 9.5% 11%, transparent 11.5%),
+      repeating-radial-gradient(circle at 50% 50%, #1b3328 0 2px, #12201a 2px 5px);
+  }
+  .u-track { height: 4px; border-radius: 2px; background: #d4dcd5; margin: 12px 0 4px; position: relative; }
+  .u-track::before { content: ""; position: absolute; inset: 0 62% 0 0; background: var(--ink); border-radius: 2px; }
+  .u-time { display: flex; justify-content: space-between; color: var(--ink-2); font-size: 8.5px; }
+  .u-ctrl { display: flex; justify-content: center; align-items: center; gap: 22px; margin-top: 12px; }
+  .u-ctrl i { width: 12px; height: 12px; background: var(--ink); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  .u-ctrl i:first-child { transform: scaleX(-1); }
+  .u-play { width: 42px; height: 42px; border-radius: 50%; background: var(--ink); display: grid; place-items: center; }
+  .u-play::after { content: ""; width: 13px; height: 15px; margin-left: 3px; background: var(--paper); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+
+  .u-donut {
+    width: 118px; aspect-ratio: 1; border-radius: 50%; margin: 6px auto 12px;
+    background: conic-gradient(var(--ink) 0 25%, var(--phos-dim) 25% 72%, #9fb7a8 72% 100%);
+    display: grid; place-items: center;
+  }
+  .u-donut div { width: 82px; aspect-ratio: 1; border-radius: 50%; background: #f7f9f6; display: grid; place-content: center; text-align: center; }
+  .u-donut b { font-size: 15px; }
+  .u-dot { display: inline-block; width: 7px; height: 7px; border-radius: 2px; margin-right: 5px; vertical-align: 0; }
+  .u-btn { position: absolute; left: 12px; right: 12px; bottom: 14px; height: 30px; border-radius: 8px; background: var(--ink); color: var(--paper); display: grid; place-items: center; font-weight: 600; }
+
+  .u-ring {
+    width: 128px; aspect-ratio: 1; border-radius: 50%; margin: 10px auto 12px;
+    background: conic-gradient(var(--phos-dim) 0 68%, #d4dcd5 68% 100%);
+    display: grid; place-items: center;
+  }
+  .u-ring div { width: 104px; aspect-ratio: 1; border-radius: 50%; background: #f7f9f6; display: grid; place-content: center; text-align: center; }
+  .u-ring b { font-size: 24px; letter-spacing: -.02em; }
+  .u-sets { display: flex; justify-content: center; gap: 6px; margin: 8px 0 12px; }
+  .u-sets i { width: 22px; height: 6px; border-radius: 3px; background: #d4dcd5; }
+  .u-sets i.on { background: var(--ink); }
+  .u-center { text-align: center; }
+
+  .ui-desk { padding: 0; display: grid; grid-template-rows: 18px 1fr 74px; font-size: 8.5px; }
+  .u-tbar { background: #e3e8e3; display: flex; align-items: center; gap: 10px; padding: 0 8px; color: var(--ink-2); }
+  .u-tbar b { color: var(--ink); }
+  .u-tbar span:last-child { margin-left: auto; background: var(--ink); color: var(--paper); padding: 1px 7px; border-radius: 3px; }
+  .u-prev { margin: 8px 8px 6px; border-radius: 4px; background: var(--ink); display: grid; place-items: center; }
+  .u-prev::after { content: ""; width: 14px; height: 16px; background: var(--paper); clip-path: polygon(0 0, 100% 50%, 0 100%); opacity: .9; }
+  .u-tl { padding: 0 8px 8px; display: grid; gap: 4px; align-content: start; }
+  .u-row { display: grid; grid-template-columns: 38px 1fr; gap: 6px; align-items: center; }
+  .u-row span { color: var(--ink-2); }
+  .u-clips { display: flex; gap: 3px; height: 16px; }
+  .u-clips i { background: #9fb7a8; border-radius: 3px; flex: var(--f); }
+  .u-wave {
+    height: 16px; border-radius: 3px;
+    background: #dcefe2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 16' preserveAspectRatio='none'%3E%3Cg fill='%232c9a52'%3E%3Crect x='2' y='6' width='2' height='4'/%3E%3Crect x='6' y='3' width='2' height='10'/%3E%3Crect x='10' y='5' width='2' height='6'/%3E%3Crect x='14' y='1' width='2' height='14'/%3E%3Crect x='18' y='4' width='2' height='8'/%3E%3Crect x='22' y='6' width='2' height='4'/%3E%3Crect x='26' y='2' width='2' height='12'/%3E%3Crect x='30' y='5' width='2' height='6'/%3E%3Crect x='34' y='3' width='2' height='10'/%3E%3Crect x='38' y='7' width='2' height='2'/%3E%3Crect x='42' y='4' width='2' height='8'/%3E%3Crect x='46' y='1' width='2' height='14'/%3E%3Crect x='50' y='5' width='2' height='6'/%3E%3Crect x='54' y='3' width='2' height='10'/%3E%3Crect x='58' y='6' width='2' height='4'/%3E%3Crect x='62' y='2' width='2' height='12'/%3E%3Crect x='66' y='4' width='2' height='8'/%3E%3Crect x='70' y='6' width='2' height='4'/%3E%3Crect x='74' y='1' width='2' height='14'/%3E%3Crect x='78' y='5' width='2' height='6'/%3E%3Crect x='82' y='3' width='2' height='10'/%3E%3Crect x='86' y='6' width='2' height='4'/%3E%3Crect x='90' y='2' width='2' height='12'/%3E%3Crect x='94' y='5' width='2' height='6'/%3E%3Crect x='98' y='4' width='2' height='8'/%3E%3Crect x='102' y='6' width='2' height='4'/%3E%3Crect x='106' y='3' width='2' height='10'/%3E%3Crect x='110' y='5' width='2' height='6'/%3E%3Crect x='114' y='7' width='2' height='2'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  }
+
+  /* ---------- Pengalaman kerja ---------- */
+  .career { background: var(--paper-2); }
+  .about { display: flex; gap: 28px; align-items: flex-start; margin-bottom: 56px; }
+  .about .lede { margin-bottom: 0; }
+  .avatar {
+    width: 112px; height: 112px; flex: none;
+    border-radius: 50%; object-fit: cover;
+    border: 3px solid var(--paper);
+    box-shadow: 0 0 0 1.5px var(--line);
+  }
+
+  .exp-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 64px; align-items: start; }
+
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .timeline li { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); column-gap: 24px; }
+  .when { margin: 0; padding-top: 2px; color: var(--ink-2); font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tl-body { position: relative; border-left: 2px solid var(--line); padding: 0 0 30px 26px; }
+  .timeline li:last-child .tl-body { padding-bottom: 0; }
+  .tl-body::before {
+    content: "";
+    position: absolute; left: -7px; top: 7px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--paper-2);
+    border: 2px solid var(--ink-2);
+  }
+  .now .tl-body::before { background: var(--phos-dim); border-color: var(--phos-dim); box-shadow: 0 0 0 4px rgba(44, 154, 82, .18); }
+  .tl-body h3 { font-size: 19px; line-height: 1.3; margin: 0; font-weight: 600; }
+  .tl-body .org { margin: 0 0 6px; color: var(--ink-2); font-size: 15px; }
+  .tl-body p { margin: 0; max-width: 62ch; }
+
+  .facts h3 { font-size: 18px; margin: 32px 0 10px; font-weight: 600; }
+  .facts h3:first-child { margin-top: 0; }
+  .facts p { margin: 0; }
+  .skills { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+  .sg + .sg { margin-top: 14px; }
+  .sg-name { margin: 0 0 6px !important; font-size: 14px; color: var(--ink-2); }
+  .skills li { border: 1.5px solid var(--ink); border-radius: 6px; padding: 3px 10px; font-size: 15px; font-weight: 500; }
+
+  .src { margin: 36px 0 0; }
+  .src pre {
+    margin: 0;
+    background: var(--screen);
+    color: var(--phos);
+    border-radius: 12px;
+    padding: 18px 20px;
+    font: 13.5px/1.7 var(--mono);
+    overflow-x: auto;
+    text-shadow: 0 0 6px rgba(70, 224, 122, .3);
+  }
+  .src .k { color: var(--hi); }
+  .src .cm { color: var(--cyan); }
+  .src figcaption { font-size: 14px; color: var(--ink-2); margin-top: 10px; }
+
+  @media (max-width: 560px) {
+    .about { gap: 18px; margin-bottom: 40px; }
+    .avatar { width: 76px; height: 76px; }
+    .timeline li { grid-template-columns: minmax(0, 1fr); }
+    .when { border-left: 2px solid var(--line); padding: 0 0 2px 26px; }
+    .timeline li:first-child .when { border-left-color: transparent; }
+    .tl-body::before { top: -20px; }
+    .src pre { font-size: 12.5px; padding: 16px; }
+  }
+
+  /* ---------- HTTPTOOL: simulasi layar 5250 ---------- */
+  .tool-demo { margin-top: 72px; padding-top: 56px; border-top: 1px solid var(--line); }
+  .tool-demo h3 { font-size: 24px; line-height: 1.25; margin: 0 0 10px; font-weight: 600; }
+  .tool-lede { margin: 0 0 18px; max-width: 70ch; }
+  .tool-feats { margin: 0 0 32px; padding-left: 1.1em; columns: 2; column-gap: 40px; max-width: 980px; }
+  .tool-feats li { margin: 0 0 6px; break-inside: avoid; }
+  .tool-feats li::marker { color: var(--phos-dim); }
+
+  .emu-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .emu-tabs button {
+    font: 500 14px/1 var(--sans); color: var(--ink); background: transparent;
+    border: 1.5px solid var(--ink); border-radius: 6px; padding: 8px 12px; cursor: pointer;
+  }
+  .emu-tabs button[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+  .emu-hint { font-size: 14px; color: var(--ink-2); margin: 0 0 14px; }
+
+  .emu-term { max-width: none; width: fit-content; margin: 0; padding: 16px 16px 10px; }
+  .emu-scroll { overflow-x: auto; border-radius: 10px; }
+  .emu {
+    --fs: clamp(8px, calc((100vw - 96px) / 49), 14.5px);
+    width: calc(80ch + 36px);
+    background: var(--screen);
+    color: var(--phos);
+    font: var(--fs)/1.6 var(--mono);
+    padding: 14px 18px;
+    border-radius: 10px;
+    text-shadow: 0 0 6px rgba(70, 224, 122, .3);
+    box-shadow: 0 0 0 2px #0d1f15 inset, 0 0 40px rgba(0, 0, 0, .6) inset;
+  }
+  .emu .ln { white-space: pre; min-height: 1.6em; }
+  .emu .hi { color: var(--hi); text-shadow: 0 0 6px rgba(238, 245, 238, .3); }
+  .emu .cy { color: var(--cyan); text-shadow: 0 0 6px rgba(111, 214, 222, .3); }
+  .emu .in { color: var(--hi); text-decoration: underline; text-decoration-color: var(--phos-dim); text-underline-offset: 3px; }
+  .emu .n { color: #f0c674; text-shadow: none; }
+  .emu button {
+    font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0;
+    cursor: pointer; text-shadow: inherit; white-space: pre;
+  }
+  .emu .fk { color: var(--cyan); }
+  .emu .fk:hover, .emu .opt:hover { background: var(--phos); color: var(--screen); text-shadow: none; }
+  .emu .opt { color: var(--hi); text-decoration: underline; text-decoration-color: var(--phos); text-underline-offset: 3px; }
+  .emu .opt.hint { animation: blink 1.2s steps(2, start) infinite; }
+  @keyframes blink { to { visibility: hidden; } }
+  @media (prefers-reduced-motion: reduce) { .emu .opt.hint { animation: none; } }
+  .emu .resp {
+    white-space: pre; height: calc(1.6em * 11); overflow-y: auto; overflow-x: hidden; padding-left: 1ch;
+    scrollbar-color: var(--phos-dim) transparent; outline: none;
+  }
+  .emu .resp:focus-visible { box-shadow: 0 0 0 1px var(--phos); }
+  .tool-cap { font-size: 14px; color: var(--ink-2); margin: 12px 0 0; max-width: 72ch; }
+
+  @media (max-width: 860px) {
+    .tool-feats { columns: 1; }
+  }
+  @media (max-width: 560px) {
+    .tool-demo { margin-top: 48px; padding-top: 40px; }
+    .emu-term { padding: 8px 8px 4px; width: 100%; }
+    .emu { padding: 10px 12px; width: calc(80ch + 24px); }
+  }
+
+  /* ---------- PGP File Exchange ---------- */
+  .pgp-flow { margin: 0 0 32px; display: grid; gap: 10px; }
+  .flow-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+  .flow-dir { width: 13.5em; font-weight: 600; font-size: 15px; }
+  .flow-dir code { font: 500 13px var(--mono); color: var(--ink-2); margin-left: 4px; }
+  .pgp-flow ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 0; }
+  .pgp-flow li {
+    font: 500 13px/1 var(--mono); color: var(--ink);
+    border: 1.5px solid var(--ink); border-radius: 5px; padding: 6px 8px; background: var(--paper);
+  }
+  .pgp-flow li + li { margin-left: 22px; position: relative; }
+  .pgp-flow li + li::before {
+    content: ""; position: absolute; left: -17px; top: 50%; width: 12px; height: 1.5px; background: var(--ink-2);
+  }
+  .pgp-flow li + li::after {
+    content: ""; position: absolute; left: -9px; top: calc(50% - 3.5px); width: 6px; height: 6px;
+    border-top: 1.5px solid var(--ink-2); border-right: 1.5px solid var(--ink-2); transform: rotate(45deg);
+  }
+  .pgp-flow li.gate { background: var(--ink); color: var(--paper); }
+  .flow-cap { margin: 4px 0 0; font-size: 14px; color: var(--ink-2); }
+
+  .emu .g { color: #7dffa8; text-shadow: 0 0 6px rgba(125, 255, 168, .35); }
+  .emu .y { color: #f0c674; text-shadow: 0 0 6px rgba(240, 198, 116, .3); }
+  .emu .r { color: #ff6b6b; text-shadow: 0 0 6px rgba(255, 107, 107, .35); }
+
+  @media (max-width: 560px) {
+    .flow-dir { width: 100%; }
+    .pgp-flow li { font-size: 12px; padding: 5px 6px; }
+    .pgp-flow li + li { margin-left: 18px; }
+    .pgp-flow li + li::before { left: -14px; width: 10px; }
+    .pgp-flow li + li::after { left: -8px; }
+  }
+
+  /* ---------- Kontak ---------- */
+  .contact-list { list-style: none; padding: 0; margin: 0 0 36px; border-top: 1px solid var(--line); max-width: 760px; }
+  .contact-list li { border-bottom: 1px solid var(--line); }
+  .contact-list a {
+    display: grid;
+    grid-template-columns: 9ch 1fr;
+    gap: 16px;
+    padding: 18px 4px;
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 20px;
+  }
+  .contact-list a span:first-child { color: var(--ink-2); font-size: 16px; padding-top: 3px; }
+  .contact-list a span:last-child { overflow-wrap: anywhere; font-weight: 500; }
+  .contact-list a:hover span:last-child { text-decoration: underline; text-underline-offset: 4px; }
+  .offer { max-width: 62ch; margin: 0 0 22px; }
+
+  footer { padding: 32px 0 48px; color: var(--ink-2); font-size: 14px; border-top: 1px solid var(--line); }
+  .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; }
+  .lang-link { font: inherit; color: var(--link); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px);
+    background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 8px;
+    font-size: 15px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- Responsif ---------- */
+  @media (max-width: 860px) {
+    .app-feature, .exp-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    .app-feature.flip .stage { order: 0; }
+    .app-grid { grid-template-columns: minmax(0, 1fr); }
+    .stage, .app-grid .stage { min-height: 0; height: auto; padding: 32px 20px; }
+  }
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
+    .hero { padding: 16px 10px 48px; }
+    .terminal { padding: 10px 10px 6px; border-radius: 16px; }
+    .screen { padding: 16px 16px 14px; }
+    .t-top { grid-template-columns: 1fr auto; }
+    .t-top > :nth-child(2) { display: none; }
+    .t-fields div { grid-template-columns: 1fr; }
+    .t-fields dt::after { content: " :"; }
+    .t-fields dd { margin: 0 0 .4em 2ch; color: var(--hi); }
+    .t-menu { padding-left: 2ch; }
+    section { padding: 64px 0; }
+    .wrap { padding: 0 18px; }
+    .lede { font-size: 17px; margin-bottom: 40px; }
+    .contact-list a { grid-template-columns: 1fr; gap: 0; font-size: 18px; }
+    .src pre { font-size: 12.5px; padding: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="terminal">
+    <div class="screen paint" id="screen">
+      <div class="t-top">
+        <span class="c-hi"><span data-l="id">PORTOFOLIO</span><span data-l="en">PORTFOLIO</span></span>
+        <span class="c-hi"><span data-l="id">Menu Utama</span><span data-l="en">Main Menu</span></span>
+        <span><span data-l="id">Sistem:</span><span data-l="en">System:</span> <span class="c-hi">PAHLEVI</span></span>
+      </div>
+
+      <h1 class="t-name c-hi">Pahlevi Lubis</h1>
+      <p class="t-role" data-l="id">Sejak 2007 membangun dan menjaga sistem AS400 untuk perbankan, mulai dari switching ATM, middleware, sampai core banking. Di luar jam kerja, saya membuat aplikasi Android dan Windows.</p>
+      <p class="t-role" data-l="en">Building and supporting AS400 systems for banks since 2007, from ATM switching and middleware to core banking. Outside work, I build Android and Windows apps.</p>
+
+      <dl class="t-fields">
+        <div><dt><span data-l="id">Posisi</span><span data-l="en">Position</span></dt><dd>System Analyst</dd></div>
+        <div><dt><span data-l="id">Perusahaan</span><span data-l="en">Company</span></dt><dd>PT Intikom Berlian Mustika</dd></div>
+        <div><dt><span data-l="id">Proyek</span><span data-l="en">Project</span></dt><dd><span data-l="id">Integrasi MUFG dan Danamon</span><span data-l="en">MUFG and Danamon integration</span></dd></div>
+        <div><dt><span data-l="id">Keahlian</span><span data-l="en">Skills</span></dt><dd>RPGLE, Db2 for i, ISO 8583, REST API</dd></div>
+      </dl>
+
+      <p><span data-l="id">Pilih salah satu:</span><span data-l="en">Select one of the following:</span></p>
+      <ol class="t-menu">
+        <li><a href="#pengalaman"><span data-l="id">1. Lihat pengalaman kerja</span><span data-l="en">1. View work experience</span></a></li>
+        <li><a href="#aplikasi"><span data-l="id">2. Lihat aplikasi yang saya buat</span><span data-l="en">2. View apps I have built</span></a></li>
+        <li><a href="#kontak"><span data-l="id">3. Hubungi saya</span><span data-l="en">3. Contact me</span></a></li>
+      </ol>
+
+      <form class="t-cmd" id="cmd" autocomplete="off">
+        <label for="cmd-in"><span data-l="id">Ketik nomor pilihan, lalu tekan Enter</span><span data-l="en">Type an option number, then press Enter</span></label>
+        <div class="t-prompt"><span aria-hidden="true">===&gt;</span><input id="cmd-in" name="cmd" maxlength="12" enterkeyhint="go" spellcheck="false"></div>
+      </form>
+      <p class="t-msg" id="msg" role="status" aria-live="polite"></p>
+
+      <div class="t-keys">
+        <button type="button" data-key="hubungi"><span data-l="id">F3=Hubungi</span><span data-l="en">F3=Contact</span></button>
+        <button type="button" data-key="bagikan"><span data-l="id">F5=Bagikan</span><span data-l="en">F5=Share</span></button>
+        <a href="#" data-key="github" target="_blank" rel="noopener">F9=GitHub</a>
+        <button type="button" data-key="bahasa" lang="en"><span data-l="id">F10=English</span><span data-l="en" lang="id">F10=Bahasa Indonesia</span></button>
+      </div>
+    </div>
+    <div class="t-foot"><span><span class="t-led"></span>Online</span><span>PL-5250</span></div>
+  </div>
+</header>
+
+<main>
+  <!-- ================= PENGALAMAN ================= -->
+  <section id="pengalaman" class="career">
+    <div class="wrap">
+      <div class="about">
+        <img class="avatar" src="foto.jpg" alt="Pahlevi Lubis" width="112" height="112">
+        <div>
+          <h2><span data-l="id">Pengalaman kerja</span><span data-l="en">Work experience</span></h2>
+          <p class="lede" data-l="id">Sejak 2007 bekerja di AS400 untuk industri perbankan: pemrograman RPGLE dan CLLE, analisa sistem, dan dukungan produksi. Terbiasa menangani switching, middleware, dan core banking.</p>
+          <p class="lede" data-l="en">Working with AS400 in the banking industry since 2007: RPGLE and CLLE programming, system analysis, and production support. Experienced with switching, middleware, and core banking.</p>
+        </div>
+      </div>
+
+      <div class="exp-grid">
+        <ol class="timeline">
+          <li class="now">
+            <p class="when"><span data-l="id">2026 – sekarang</span><span data-l="en">2026 – present</span></p>
+            <div class="tl-body">
+              <h3>System Analyst</h3>
+              <p class="org"><span data-l="id">PT Intikom Berlian Mustika, proyek integrasi MUFG dan Danamon</span><span data-l="en">PT Intikom Berlian Mustika, MUFG and Danamon integration project</span></p>
+              <p data-l="id">Menangani transaksi ATM dan MPN (Modul Penerimaan Negara) dalam proses integrasi sistem kedua bank. Bersama tim membangun converter pesan ISO 8583 ke JSON untuk AS400.</p>
+              <p data-l="en">Handling ATM and MPN (state revenue payment) transactions as the two banks integrate their systems. Building, with the team, a converter from ISO 8583 messages to JSON for AS400.</p>
+            </div>
+          </li>
+          <li>
+            <p class="when">2021 – 2026</p>
+            <div class="tl-body">
+              <h3>Senior Application Support</h3>
+              <p class="org">PT Euronet Indonesia Technologies, Jakarta</p>
+              <p data-l="id">Memimpin dukungan arsitektur sistem AS400 dan penanganan masalah produksi. Menangani sistem REN dan ITM untuk beberapa bank, layanan mobile recharge, resertifikasi PCI-DSS, serta mandat MasterCard dan Visa.</p>
+              <p data-l="en">Led support for AS400 system architecture and production issues. Supported REN and ITM systems for several banks, mobile recharge services, PCI-DSS recertification, and MasterCard and Visa mandates.</p>
+            </div>
+          </li>
+          <li>
+            <p class="when">2017 – 2021</p>
+            <div class="tl-body">
+              <h3><span data-l="id">System Analyst dan IT Consultant</span><span data-l="en">System Analyst and IT Consultant</span></h3>
+              <p class="org">PT Palung Datasys, Jakarta</p>
+              <p data-l="id">Ditempatkan di MUFG Bank. Merancang arsitektur H2H untuk ITM, membangun middleware di AS400 yang menghubungkan switching ITM dengan core banking, dan mengembangkan sistem change management untuk siklus pengembangan software.</p>
+              <p data-l="en">Placed at MUFG Bank. Designed the H2H architecture for ITM, built AS400 middleware connecting ITM switching to core banking, and developed a change management system for the software development lifecycle.</p>
+            </div>
+          </li>
+          <li>
+            <p class="when">2016 – 2017</p>
+            <div class="tl-body">
+              <h3>IT Manager</h3>
+              <p class="org">PT Trisinergy Global Resource, Jakarta</p>
+              <p data-l="id">Memimpin proyek sistem parkir di beberapa lokasi, termasuk pengembangan sistem pembayaran parkir yang baru.</p>
+              <p data-l="en">Led parking system projects across several locations, including the development of a new parking payment system.</p>
+            </div>
+          </li>
+          <li>
+            <p class="when">2012 – 2016</p>
+            <div class="tl-body">
+              <h3><span data-l="id">System Architect dan Analyst</span><span data-l="en">System Architect and Analyst</span></h3>
+              <p class="org">PT G4S Euronet Indonesia, Jakarta</p>
+              <p data-l="id">Memimpin pengembangan program AS400 untuk klien seperti Standard Chartered dan BTPN. Mengelola upgrade ITM dari versi 3.0 ke 4.3, serta implementasi EMV (MasterCard, Visa) dan NSICCS.</p>
+              <p data-l="en">Led AS400 program development for clients such as Standard Chartered and BTPN. Managed the ITM upgrade from version 3.0 to 4.3 and the implementation of EMV (MasterCard, Visa) and NSICCS.</p>
+            </div>
+          </li>
+          <li>
+            <p class="when">2010 – 2012</p>
+            <div class="tl-body">
+              <h3>System Engineer</h3>
+              <p class="org">PT Toshiba Consumer Product, Bekasi</p>
+              <p data-l="id">Mengembangkan aplikasi RPGLE dan COBOL di AS400, dan ikut dalam migrasi dari AS400 ke Oracle ERP di sisi Db2.</p>
+              <p data-l="en">Developed RPGLE and COBOL applications on AS400 and contributed to the migration from AS400 to Oracle ERP on the Db2 side.</p>
+            </div>
+          </li>
+          <li>
+            <p class="when">2009 – 2010</p>
+            <div class="tl-body">
+              <h3>Senior Programmer</h3>
+              <p class="org">PT G4S Euronet Indonesia, Jakarta</p>
+              <p data-l="id">Mengembangkan dan mendukung switching ITM 3.0 untuk Standard Chartered dan BTPN, termasuk koneksi ke jaringan Bersama.</p>
+              <p data-l="en">Developed and supported ITM 3.0 switching for Standard Chartered and BTPN, including the connection to the Bersama network.</p>
+            </div>
+          </li>
+          <li>
+            <p class="when">2008 – 2009</p>
+            <div class="tl-body">
+              <h3>AS400 RPG Consultant</h3>
+              <p class="org">NTT-Emerio, Bintaro</p>
+              <p data-l="id">Team leader yang ditempatkan di Permata Bank. Mengembangkan berbagai fitur core banking, termasuk produk tabungan dan rekening valas.</p>
+              <p data-l="en">Team leader placed at Permata Bank. Developed a range of core banking features, including savings and foreign currency account products.</p>
+            </div>
+          </li>
+          <li>
+            <p class="when">2007 – 2008</p>
+            <div class="tl-body">
+              <h3>RPG AS/400 Software Engineer</h3>
+              <p class="org">Telkomsigma, BSD</p>
+              <p data-l="id">Ditempatkan di Bank BTN. Ikut migrasi switching dari B24 ke ITM dan mengembangkan Card Management System dengan RPGLE.</p>
+              <p data-l="en">Placed at Bank BTN. Took part in migrating switching from B24 to ITM and developed the Card Management System in RPGLE.</p>
+            </div>
+          </li>
+        </ol>
+
+        <aside class="facts">
+          <h3><span data-l="id">Keahlian</span><span data-l="en">Skills</span></h3>
+          <div class="skill-groups">
+            <div class="sg"><p class="sg-name"><span data-l="id">Pemrograman</span><span data-l="en">Programming</span></p><ul class="skills"><li>RPG</li><li>RPGLE free-form</li><li>SQLRPGLE</li><li>CLLE / CLP</li><li>COBOL</li><li>VB.NET</li></ul></div>
+            <div class="sg"><p class="sg-name">Database</p><ul class="skills"><li>Db2 for i</li><li>MySQL</li></ul></div>
+            <div class="sg"><p class="sg-name"><span data-l="id">Integrasi</span><span data-l="en">Integration</span></p><ul class="skills"><li>ISO 8583</li><li>REST API</li><li>JSON</li><li>H2H</li></ul></div>
+            <div class="sg"><p class="sg-name"><span data-l="id">Perbankan dan keamanan</span><span data-l="en">Banking and security</span></p><ul class="skills"><li>Euronet ITM</li><li>EMV</li><li>PCI-DSS</li></ul></div>
+            <div class="sg"><p class="sg-name"><span data-l="id">Platform</span><span data-l="en">Platforms</span></p><ul class="skills"><li>IBM i (AS400)</li><li>Windows</li><li>Linux</li></ul></div>
+          </div>
+
+          <h3><span data-l="id">Pendidikan</span><span data-l="en">Education</span></h3>
+          <p data-l="id">S1 Sistem Informasi, Universitas Gunadarma. Lulus 2005.</p>
+          <p data-l="en">Bachelor of Information Systems, Gunadarma University. Graduated 2005.</p>
+
+          <h3><span data-l="id">Bahasa</span><span data-l="en">Languages</span></h3>
+          <p data-l="id">Indonesia dan Inggris.</p>
+          <p data-l="en">Indonesian and English.</p>
+
+        </aside>
+      </div>
+      <div class="tool-demo">
+        <h3><span data-l="id">HTTPTOOL: uji API ala Postman, langsung di AS400</span><span data-l="en">HTTPTOOL: Postman-style API testing, right inside AS400</span></h3>
+        <p class="tool-lede" data-l="id">Alat yang saya bangun di IBM i untuk menguji dan memanggil API langsung dari layar 5250. Setiap tujuan API disimpan sebagai config di tabel, jadi ganti tujuan tidak perlu compile ulang. Setelah lolos uji, program RPGLE atau CL cukup memanggil HTTPSEND dengan Config ID yang sama.</p>
+        <p class="tool-lede" data-l="en">A tool I built on IBM i to test and call APIs straight from a 5250 screen. Each API target is stored as a config in a table, so switching targets needs no recompile. Once a call works, RPGLE or CL programs simply call HTTPSEND with the same config ID.</p>
+
+        <ul class="tool-feats">
+          <li data-l="id">Kelola config API: tambah, ubah, salin, hapus, dan tembak dari satu layar</li>
+          <li data-l="en">Manage API configs: add, edit, copy, delete, and send from one screen</li>
+          <li data-l="id">Import perintah curl dari Postman dengan F10</li>
+          <li data-l="en">Import curl commands from Postman with F10</li>
+          <li data-l="id">Dua engine: Axis (GSKit) atau curl di PASE (OpenSSL), mendukung TLS 1.3</li>
+          <li data-l="en">Two engines: Axis (GSKit) or curl in PASE (OpenSSL), with TLS 1.3 support</li>
+          <li data-l="id">Token otomatis: access token diambil sekali, lalu dipakai config lain</li>
+          <li data-l="en">Automatic tokens: fetch an access token once, then reuse it across configs</li>
+          <li data-l="id">Signature BI SNAP dibuat otomatis</li>
+          <li data-l="en">BI SNAP signatures generated automatically</li>
+          <li data-l="id">Parser JSON nested (HTTPJSON) yang bisa dipanggil program lain</li>
+          <li data-l="en">Nested JSON parser (HTTPJSON) callable from other programs</li>
+        </ul>
+
+        <div class="emu-tabs" role="tablist" aria-label="HTTPMNT">
+          <button type="button" role="tab" data-scr="list" aria-selected="true"><span data-l="id">Daftar config</span><span data-l="en">Config list</span></button>
+          <button type="button" role="tab" data-scr="import" aria-selected="false">Import curl</button>
+          <button type="button" role="tab" data-scr="send" aria-selected="false"><span data-l="id">Tembak</span><span data-l="en">Send</span></button>
+          <button type="button" role="tab" data-scr="result" aria-selected="false"><span data-l="id">Hasil</span><span data-l="en">Result</span></button>
+        </div>
+        <p class="emu-hint" data-l="id">Coba klik kolom Opt di baris PAYMENT atau TOKEN, atau tombol fungsi di bawah layar.</p>
+        <p class="emu-hint" data-l="en">Try clicking the Opt column on the PAYMENT or TOKEN row, or the function keys at the bottom of the screen.</p>
+
+        <div class="terminal emu-term">
+          <div class="emu-scroll">
+            <div class="emu" id="emu" aria-live="polite"></div>
+          </div>
+          <div class="t-foot"><span><span class="t-led"></span>HTTPMNT</span><span>PL-5250</span></div>
+        </div>
+        <p class="tool-cap" data-l="id">Simulasi layar HTTPMNT. Dikembangkan dengan bantuan AI dan dipakai untuk uji API di proyek nyata. Nama host dan data di sini adalah contoh.</p>
+        <p class="tool-cap" data-l="en">A simulation of the HTTPMNT screens, shown in Indonesian as on the real system. Built with AI assistance and used for API testing on real projects. Host names and data here are samples.</p>
+      </div>
+      <div class="tool-demo pgp-demo">
+        <h3><span data-l="id">PGP File Exchange: enkripsi file langsung di AS400</span><span data-l="en">PGP File Exchange: file encryption right on AS400</span></h3>
+        <p class="tool-lede" data-l="id">Sistem pertukaran file terenkripsi dengan partner, berjalan penuh di IBM i. File CSV dienkripsi dengan kunci publik partner sebelum dikirim, dan file yang masuk diperiksa checksum-nya dulu sebelum dibuka. Setiap file dan setiap langkah tercatat, jadi operator bisa melacak dan mengulang dari satu layar.</p>
+        <p class="tool-lede" data-l="en">An encrypted file exchange with external partners, running entirely on IBM i. CSV files are encrypted with the partner's public key before they leave, and incoming files have their checksum verified before they are opened. Every file and every step is logged, so operators can trace and retry from one screen.</p>
+
+        <ul class="tool-feats">
+          <li data-l="id">Enkripsi dan dekripsi PGP (GnuPG di PASE) langsung dari AS400, tanpa server tambahan</li>
+          <li data-l="en">PGP encryption and decryption (GnuPG in PASE) right on AS400, with no extra server</li>
+          <li data-l="id">Checksum SHA512 dibuat saat kirim dan diperiksa sebelum dekripsi</li>
+          <li data-l="en">SHA512 checksums written on send and verified before decryption</li>
+          <li data-l="id">Kunci privat hanya bisa dipakai user layanan khusus; aplikasi memanggil GPGCALL tanpa pernah menyentuh kuncinya</li>
+          <li data-l="en">The private key is usable only by a dedicated service user; applications call GPGCALL without ever touching it</li>
+          <li data-l="id">Tidak ada file setengah jadi atau plaintext tertinggal: output ditulis sebagai .tmp, CSV asli dihapus setelah terkirim</li>
+          <li data-l="en">No half-written files or leftover plaintext: output is written as .tmp, and the original CSV is deleted once delivered</li>
+          <li data-l="id">Monitor GPGMONR: status per file, detail tiap langkah, dan retry dari layar</li>
+          <li data-l="en">GPGMONR monitor: status per file, every step in detail, and retry from the screen</li>
+          <li data-l="id">Satu baris config per partner, jalan terjadwal atau dipanggil langsung dari RPGLE dan CL</li>
+          <li data-l="en">One config row per partner, run on a schedule or called directly from RPGLE and CL</li>
+        </ul>
+
+        <div class="pgp-flow">
+          <div class="flow-row">
+            <span class="flow-dir"><span data-l="id">Kirim</span><span data-l="en">Send</span> <code>GCPGPSND</code></span>
+            <ol>
+              <li>AMBIL</li><li>ENKRIPSI</li><li>HASH</li><li>KE_TARGET</li><li>ARSIP</li>
+            </ol>
+          </div>
+          <div class="flow-row">
+            <span class="flow-dir"><span data-l="id">Terima</span><span data-l="en">Receive</span> <code>GCPGPGET</code></span>
+            <ol>
+              <li>CARI_SHA</li><li>AMBIL</li><li class="gate">CEK_HASH</li><li>DEKRIPSI</li><li>KE_TARGET</li><li>ARSIP</li>
+            </ol>
+          </div>
+          <p class="flow-cap" data-l="id">CEK_HASH adalah gerbangnya: file yang rusak atau diubah di perjalanan tidak pernah didekripsi.</p>
+          <p class="flow-cap" data-l="en">CEK_HASH is the gate: a file that was damaged or altered on the way is never decrypted.</p>
+        </div>
+
+        <p class="emu-hint" data-l="id">Klik kolom Opt untuk mengetik 5 (detail) atau 2 (retry), lalu klik Enter. Coba retry baris LAPORAN-SND yang GAGAL.</p>
+        <p class="emu-hint" data-l="en">Click the Opt column to type 5 (detail) or 2 (retry), then click Enter. Try retrying the failed LAPORAN-SND row.</p>
+
+        <div class="terminal emu-term">
+          <div class="emu-scroll">
+            <div class="emu" id="emu-pgp" aria-live="polite"></div>
+          </div>
+          <div class="t-foot"><span><span class="t-led"></span>GPGMONR</span><span>PL-5250</span></div>
+        </div>
+        <p class="tool-cap" data-l="id">Simulasi layar GPGMONR dengan data contoh. Dikembangkan dengan bantuan AI dan dipakai di proyek nyata.</p>
+        <p class="tool-cap" data-l="en">A simulation of the GPGMONR screen with sample data, shown in Indonesian as on the real system. Built with AI assistance and used on a real project.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= APLIKASI ================= -->
+  <section id="aplikasi">
+    <div class="wrap">
+      <h2><span data-l="id">Aplikasi yang saya buat</span><span data-l="en">Apps I have built</span></h2>
+      <p class="lede" data-l="id">Proyek pribadi di luar pekerjaan. Saya merancang fitur, menguji di HP sendiri, lalu build otomatis lewat GitHub. Pengembangannya dibantu AI, jadi saya bisa fokus ke masalah yang mau diselesaikan.</p>
+      <p class="lede" data-l="en">Personal projects outside work. I design the features, test them on my own phone, and build them automatically with GitHub. Development is AI-assisted, so I can focus on the problem each app solves.</p>
+
+      <!-- ArusKu -->
+      <article class="app app-feature" data-repo="ArusKu">
+        <figure class="stage">
+          <div class="phone">
+            <div class="ui" aria-hidden="true">
+              <p class="u-sm">Pengeluaran bulan ini</p>
+              <p class="u-big">Rp 2.450.000</p>
+              <div class="u-card">
+                <div class="u-stack"><i style="--w:42%;--c:#12201a"></i><i style="--w:26%;--c:#2c9a52"></i><i style="--w:18%;--c:#9fb7a8"></i><i style="--w:14%;--c:#d4dcd5"></i></div>
+                <p class="u-sm">Makan, belanja online, transport, lainnya</p>
+              </div>
+              <ul class="u-list">
+                <li><span>QRIS BCA<small>Tercatat dari notifikasi</small></span><span class="u-neg">-35.000</span></li>
+                <li><span>Shopee<small>Tercatat dari notifikasi</small></span><span class="u-neg">-189.000</span></li>
+                <li><span>GoPay<small>Tercatat dari notifikasi</small></span><span class="u-neg">-20.000</span></li>
+                <li><span>Uang tunai<small>Dari widget</small></span><span class="u-neg">-15.000</span></li>
+              </ul>
+              <div class="u-fab">+</div>
+            </div>
+            <img class="shot" src="arusku.png" alt="ArusKu" onerror="this.remove()">
+          </div>
+        </figure>
+        <div class="app-body">
+          <h3>ArusKu</h3>
+          <p class="meta" data-l="id">Android. Sedang disiapkan untuk rilis di Play Store.</p>
+          <p class="meta" data-l="en">Android. Being prepared for release on the Play Store.</p>
+          <p class="desc" data-l="id">Pencatat pengeluaran yang bekerja sendiri. Setiap ada notifikasi transaksi dari bank, ArusKu langsung mencatatnya, jadi tidak perlu input manual setiap kali belanja.</p>
+          <p class="desc" data-l="en">An expense tracker that does the work for you. Whenever a bank transaction notification arrives, ArusKu records it automatically, so there is no manual entry after every purchase.</p>
+          <ul class="feats">
+            <li data-l="id">Catat otomatis dari notifikasi BCA dan GoPay</li><li data-l="en">Records automatically from BCA and GoPay notifications</li>
+            <li data-l="id">Widget untuk mencatat uang tunai dengan cepat</li><li data-l="en">A widget for quickly logging cash spending</li>
+            <li data-l="id">Catat pemasukan dan top up</li><li data-l="en">Records income and top-ups</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-primary" data-link="unduh"><span data-l="id">Unduh APK</span><span data-l="en">Download APK</span></a>
+            <a class="btn" data-link="kode"><span data-l="id">Lihat kode</span><span data-l="en">View code</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Levi -->
+      <article class="app app-feature flip" data-repo="Levi">
+        <figure class="stage">
+          <div class="phone">
+            <div class="ui" aria-hidden="true">
+              <span class="u-pill">Berjalan offline</span>
+              <div class="u-bub me">Terjemahkan: rapat diundur ke besok pagi</div>
+              <div class="u-bub ai">The meeting has been moved to tomorrow morning.</div>
+              <div class="u-bub me">Ringkas PDF ini ya</div>
+              <div class="u-bub ai" style="width:80%"><div class="u-skel"></div><div class="u-skel"></div><div class="u-skel" style="width:60%"></div></div>
+              <div class="u-input"><span>Tulis pesan</span><i class="u-mic"></i></div>
+            </div>
+            <img class="shot" src="levi.png" alt="Levi" onerror="this.remove()">
+          </div>
+        </figure>
+        <div class="app-body">
+          <h3>Levi</h3>
+          <p class="meta" data-l="id">Android. Asisten AI pribadi.</p>
+          <p class="meta" data-l="en">Android. Personal AI assistant.</p>
+          <p class="desc" data-l="id">Asisten AI yang berjalan langsung di HP, tanpa harus selalu terhubung ke server. Dipakai untuk urusan kecil sehari-hari seperti menerjemahkan, membaca dokumen, dan merekam rapat.</p>
+          <p class="desc" data-l="en">An AI assistant that runs directly on the phone, without always needing a server. Built for small everyday tasks like translating, reading documents, and recording meetings.</p>
+          <ul class="feats">
+            <li data-l="id">Chat dan terjemah</li><li data-l="en">Chat and translation</li>
+            <li data-l="id">Foto atau scan dokumen jadi teks, ringkas PDF</li><li data-l="en">Turns photos or scans into text, summarizes PDFs</li>
+            <li data-l="id">Rekam rapat panjang lengkap dengan transkrip</li><li data-l="en">Records long meetings with transcripts</li>
+            <li data-l="id">Selalu minta izin sebelum mengirim pesan atau mengubah apa pun di HP</li><li data-l="en">Always asks permission before sending a message or changing anything on the phone</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-primary" data-link="unduh"><span data-l="id">Unduh APK</span><span data-l="en">Download APK</span></a>
+            <a class="btn" data-link="kode"><span data-l="id">Lihat kode</span><span data-l="en">View code</span></a>
+          </div>
+        </div>
+      </article>
+
+      <div class="app-grid">
+        <!-- SuaraKu -->
+        <article class="app" data-repo="SuaraKu">
+          <figure class="stage">
+            <div class="laptop">
+              <div class="laptop-screen">
+                <div class="ui ui-desk" aria-hidden="true">
+                  <div class="u-tbar"><b>SuaraKu</b><span>Proyek baru</span><span>Simpan MP3</span></div>
+                  <div class="u-prev"></div>
+                  <div class="u-tl">
+                    <div class="u-row"><span>Video</span><div class="u-clips"><i style="--f:3"></i><i style="--f:2"></i><i style="--f:4"></i></div></div>
+                    <div class="u-row"><span>Narasi</span><div class="u-wave"></div></div>
+                    <div class="u-row"><span>Musik</span><div class="u-clips"><i style="--f:9;background:#d4dcd5"></i></div></div>
+                  </div>
+                </div>
+                <img class="shot" src="suaraku.png" alt="SuaraKu" onerror="this.remove()">
+              </div>
+              <div class="laptop-base"></div>
+            </div>
+          </figure>
+          <h3>SuaraKu</h3>
+          <p class="meta" data-l="id">Windows, dengan installer.</p>
+          <p class="meta" data-l="en">Windows, with installer.</p>
+          <p class="desc" data-l="id">Editor video dan suara yang ringan untuk PC. Cukup untuk bikin video pendek dengan narasi suara sendiri.</p>
+          <p class="desc" data-l="en">A lightweight video and audio editor for the PC. Enough for short videos with your own voice-over.</p>
+          <ul class="feats">
+            <li data-l="id">Konversi MP4 ke MP3</li><li data-l="en">Converts MP4 to MP3</li>
+            <li data-l="id">Gabungkan video dengan rekaman narasi</li><li data-l="en">Combines video with a recorded voice-over</li>
+            <li data-l="id">Rekam suara dan olah supaya lebih mantap</li><li data-l="en">Records your voice and enhances it</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-primary" data-link="unduh"><span data-l="id">Unduh installer</span><span data-l="en">Download installer</span></a>
+            <a class="btn" data-link="kode"><span data-l="id">Lihat kode</span><span data-l="en">View code</span></a>
+          </div>
+        </article>
+
+        <!-- BersihKu -->
+        <article class="app" data-repo="BersihKu">
+          <figure class="stage">
+            <div class="phone">
+              <div class="ui" aria-hidden="true">
+                <p class="u-sm u-center">Memori yang bisa dikosongkan</p>
+                <div class="u-donut"><div><b>12,4 GB</b><span class="u-sm">bisa dibersihkan</span></div></div>
+                <ul class="u-list">
+                  <li><span><i class="u-dot" style="background:#12201a"></i>File sampah</span><b>3,1 GB</b></li>
+                  <li><span><i class="u-dot" style="background:#2c9a52"></i>Gambar</span><b>5,8 GB</b></li>
+                  <li><span><i class="u-dot" style="background:#9fb7a8"></i>Aplikasi jarang dipakai</span><b>3,5 GB</b></li>
+                </ul>
+                <div class="u-btn">Bersihkan</div>
+              </div>
+              <img class="shot" src="bersihku.png" alt="BersihKu" onerror="this.remove()">
+            </div>
+          </figure>
+          <h3>BersihKu</h3>
+          <p class="meta">Android.</p>
+          <p class="desc" data-l="id">Menganalisa isi memori HP lalu menunjukkan apa saja yang aman dibersihkan, supaya tidak bingung harus mulai dari mana.</p>
+          <p class="desc" data-l="en">Analyzes phone storage and shows what is safe to clean up, so you know where to start.</p>
+          <ul class="feats">
+            <li data-l="id">Analisa pemakaian memori</li><li data-l="en">Storage usage analysis</li>
+            <li data-l="id">Temukan file sampah dan gambar yang memakan tempat</li><li data-l="en">Finds junk files and images that take up space</li>
+            <li data-l="id">Daftar aplikasi yang jarang dipakai</li><li data-l="en">Lists apps you rarely use</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-primary" data-link="unduh"><span data-l="id">Unduh APK</span><span data-l="en">Download APK</span></a>
+            <a class="btn" data-link="kode"><span data-l="id">Lihat kode</span><span data-l="en">View code</span></a>
+          </div>
+        </article>
+
+        <!-- BugarKu -->
+        <article class="app" data-repo="BugarKu">
+          <figure class="stage">
+            <div class="phone">
+              <div class="ui" aria-hidden="true">
+                <p class="u-sm u-center">Latihan perut, gerakan 3 dari 6</p>
+                <div class="u-ring"><div><b>00:30</b><span class="u-sm">sisa waktu</span></div></div>
+                <p class="u-center" style="font-size:15px;font-weight:700">Plank</p>
+                <div class="u-sets"><i class="on"></i><i class="on"></i><i></i></div>
+                <div class="u-card"><p class="u-sm">Berikutnya</p><p><b>Crunch</b>, 15 kali</p></div>
+                <div class="u-btn">Jeda</div>
+              </div>
+              <img class="shot" src="bugarku.png" alt="BugarKu" onerror="this.remove()">
+            </div>
+          </figure>
+          <h3>BugarKu</h3>
+          <p class="meta">Android.</p>
+          <p class="desc" data-l="id">Panduan latihan olahraga di rumah untuk badan atas, lengan, perut, dan kaki.</p>
+          <p class="desc" data-l="en">A home workout guide for the upper body, arms, abs, and legs.</p>
+          <ul class="feats">
+            <li data-l="id">Gambar gerakan untuk setiap latihan</li><li data-l="en">Illustrated moves for every exercise</li>
+            <li data-l="id">Pengingat jadwal latihan</li><li data-l="en">Workout reminders</li>
+            <li data-l="id">Tips mengurangi perut buncit</li><li data-l="en">Tips for reducing belly fat</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-primary" data-link="unduh"><span data-l="id">Unduh APK</span><span data-l="en">Download APK</span></a>
+            <a class="btn" data-link="kode"><span data-l="id">Lihat kode</span><span data-l="en">View code</span></a>
+          </div>
+        </article>
+
+        <!-- Irama -->
+        <article class="app" data-repo="Irama">
+          <figure class="stage">
+            <div class="phone">
+              <div class="ui" aria-hidden="true">
+                <p class="u-sm u-center">Sedang diputar</p>
+                <div class="u-art"></div>
+                <p style="font-size:13px;font-weight:700">Lagu favorit</p>
+                <p class="u-sm">Dari penyimpanan HP</p>
+                <div class="u-track"></div>
+                <div class="u-time"><span>1:24</span><span>3:48</span></div>
+                <div class="u-ctrl"><i></i><span class="u-play"></span><i></i></div>
+              </div>
+              <img class="shot" src="irama.png" alt="Irama" onerror="this.remove()">
+            </div>
+          </figure>
+          <h3>Irama</h3>
+          <p class="meta">Android.</p>
+          <p class="desc" data-l="id">Pemutar musik offline untuk koleksi lagu yang tersimpan di HP, jadi bisa dipakai tanpa internet.</p>
+          <p class="desc" data-l="en">An offline music player for songs stored on the phone, so it works without internet.</p>
+          <div class="actions">
+            <a class="btn btn-primary" data-link="unduh"><span data-l="id">Unduh APK</span><span data-l="en">Download APK</span></a>
+            <a class="btn" data-link="kode"><span data-l="id">Lihat kode</span><span data-l="en">View code</span></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= KONTAK ================= -->
+  <section id="kontak">
+    <div class="wrap">
+      <h2><span data-l="id">Hubungi saya</span><span data-l="en">Contact me</span></h2>
+      <p class="offer" data-l="id">Untuk diskusi seputar AS400 dan sistem perbankan, atau kalau butuh dibuatkan aplikasi Android dan Windows yang sederhana, kirim pesan lewat salah satu jalur di bawah.</p>
+      <p class="offer" data-l="en">For conversations about AS400 and banking systems, or if you need a simple Android or Windows app, send a message through one of the channels below.</p>
+      <ul class="contact-list" id="contact-list"></ul>
+      <div class="actions">
+        <a class="btn btn-primary" id="cv-btn" hidden download><span data-l="id">Unduh CV (PDF)</span><span data-l="en">Download CV (PDF)</span></a>
+        <button class="btn" type="button" data-key="bagikan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+          <span data-l="id">Bagikan halaman ini</span><span data-l="en">Share this page</span>
+        </button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <span>&copy; <span id="year">2026</span> Pahlevi Lubis. <span data-l="id">Dibuat dengan bantuan AI dan di-hosting di GitHub Pages.</span><span data-l="en">Built with AI assistance and hosted on GitHub Pages.</span></span>
+    <button type="button" class="lang-link" data-key="bahasa"><span data-l="id" lang="en">Read in English</span><span data-l="en" lang="id">Baca dalam Bahasa Indonesia</span></button>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  /* =====================================================
+     ISI DATA KAMU DI SINI
+     Kosongkan ("") kalau tidak mau ditampilkan.
+     ===================================================== */
+  const PROFIL = {
+    github:   "pahlevilubis", // username GitHub (otomatis ikut alamat website kalau di github.io)
+    email:    "dianpahlevi@gmail.com",
+    linkedin: "",             // contoh: "https://www.linkedin.com/in/pahlevi-lubis"
+    cv:       ""              // nama file CV yang di-upload, contoh: "CV-Pahlevi-Lubis.pdf"
+  };
+  /* ===================================================== */
+
+  const TEKS = {
+    id: {
+      kosong: "Ketik 1, 2, atau 3 lalu tekan Enter.",
+      salah: v => `Pilihan "${v}" tidak ada. Ketik 1, 2, atau 3.`,
+      buka1: "Membuka pengalaman kerja.",
+      buka2: "Membuka daftar aplikasi.",
+      buka3: "Membuka kontak.",
+      github: "Membuka GitHub.",
+      pamit: "Terima kasih sudah mampir.",
+      disalin: "Link disalin. Tinggal tempel di chat.",
+      gagalSalin: "Salin link dari address bar browser.",
+      bagikan: "Portofolio Pahlevi Lubis"
+    },
+    en: {
+      kosong: "Type 1, 2, or 3, then press Enter.",
+      salah: v => `Option "${v}" does not exist. Type 1, 2, or 3.`,
+      buka1: "Opening work experience.",
+      buka2: "Opening the app list.",
+      buka3: "Opening contact details.",
+      github: "Opening GitHub.",
+      pamit: "Thanks for stopping by.",
+      disalin: "Link copied. Paste it into a chat.",
+      gagalSalin: "Copy the link from the browser's address bar.",
+      bagikan: "Pahlevi Lubis portfolio"
+    }
+  };
+
+  // Username GitHub: kalau website dibuka di <username>.github.io, pakai username itu
+  const host = location.hostname.toLowerCase();
+  const ghUser = host.endsWith(".github.io") ? host.slice(0, -".github.io".length) : PROFIL.github;
+  const gh = "https://github.com/" + ghUser;
+
+  // ---------- Bahasa ----------
+  const html = document.documentElement;
+  const lang = () => html.dataset.lang === "en" ? "en" : "id";
+  const t = key => TEKS[lang()][key];
+
+  function setLang(l) {
+    html.dataset.lang = l;
+    html.lang = l;
+    try { localStorage.setItem("lang", l); } catch (e) {}
+    msg.textContent = "";
+    // Ubah alamat jadi ?lang=en supaya link yang disalin ikut bahasanya.
+    // Di beberapa tampilan pratinjau hal ini tidak diizinkan, jadi dilewati saja.
+    try {
+      const url = new URL(location.href);
+      if (l === "en") url.searchParams.set("lang", "en"); else url.searchParams.delete("lang");
+      history.replaceState(null, "", url);
+    } catch (e) {}
+  }
+
+  // ---------- Link aplikasi ----------
+  document.querySelectorAll(".app[data-repo]").forEach(app => {
+    const repo = gh + "/" + app.dataset.repo;
+    app.querySelectorAll("[data-link]").forEach(a => {
+      a.href = a.dataset.link === "unduh" ? repo + "/releases/latest" : repo;
+      a.target = "_blank";
+      a.rel = "noopener";
+    });
+  });
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  if (PROFIL.cv) {
+    const cv = document.getElementById("cv-btn");
+    cv.href = PROFIL.cv;
+    cv.hidden = false;
+  }
+
+  // ---------- Kontak ----------
+  const kontak = [];
+  if (PROFIL.email) kontak.push(["Email", "mailto:" + PROFIL.email, PROFIL.email]);
+  if (PROFIL.linkedin) kontak.push(["LinkedIn", PROFIL.linkedin, PROFIL.linkedin.replace(/^https?:\/\/(www\.)?/, "")]);
+  kontak.push(["GitHub", gh, "github.com/" + ghUser]);
+  document.getElementById("contact-list").innerHTML = kontak.map(([label, href, teks]) =>
+    `<li><a href="${href}"${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}><span>${label}</span><span>${teks}</span></a></li>`
+  ).join("");
+
+  // ---------- Toast ----------
+  const toast = document.getElementById("toast");
+  let toastTimer;
+  function tampilkan(teks) {
+    toast.textContent = teks;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+  }
+
+  // ---------- Bagikan ----------
+  async function bagikan() {
+    const url = location.href.split("#")[0];
+    if (navigator.share) {
+      try { await navigator.share({ title: "Pahlevi Lubis", text: t("bagikan"), url }); } catch (e) {}
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      tampilkan(t("disalin"));
+    } catch (e) {
+      tampilkan(t("gagalSalin"));
+    }
+  }
+
+  const msg = document.getElementById("msg");
+  function pergi(id, teks) {
+    msg.textContent = teks;
+    document.getElementById(id).scrollIntoView();
+  }
+
+  document.querySelectorAll("[data-key]").forEach(el => {
+    if (el.dataset.key === "github") el.href = gh;
+    el.addEventListener("click", () => {
+      if (el.dataset.key === "hubungi") pergi("kontak", "");
+      if (el.dataset.key === "bagikan") bagikan();
+      if (el.dataset.key === "bahasa") setLang(lang() === "en" ? "id" : "en");
+    });
+  });
+
+  // ---------- Baris perintah ala 5250 ----------
+  const input = document.getElementById("cmd-in");
+  document.getElementById("cmd").addEventListener("submit", e => {
+    e.preventDefault();
+    const v = input.value.trim().toLowerCase();
+    input.value = "";
+    if (v === "1") pergi("pengalaman", t("buka1"));
+    else if (v === "2") pergi("aplikasi", t("buka2"));
+    else if (v === "3") pergi("kontak", t("buka3"));
+    else if (v === "github" || v === "9") { msg.textContent = t("github"); window.open(gh, "_blank", "noopener"); }
+    else if (v === "en" || v === "english") setLang("en");
+    else if (v === "id" || v === "indonesia") setLang("id");
+    else if (v === "signoff") msg.textContent = t("pamit");
+    else if (v === "") msg.textContent = t("kosong");
+    else msg.textContent = t("salah")(v);
+  });
+
+  // ---------- HTTPTOOL: simulasi layar HTTPMNT ----------
+  (function () {
+    const emu = document.getElementById("emu");
+    if (!emu) return;
+    const tabs = document.querySelectorAll(".emu-tabs [data-scr]");
+    const tenang = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const d = new Date();
+    const tgl = [d.getDate(), d.getMonth() + 1].map(x => String(x).padStart(2, "0")).join("/") + "/" + String(d.getFullYear()).slice(2);
+
+    const CFG = {
+      HEALTH:  { m: "GET",  a: "N", https: false, host: "10.10.1.25", port: "8080", path: "/health", eng: "A",
+                 desc: "Cek layanan", body: "", tok: "", ext: "",
+                 resp: { status: "UP", checks: { database: "UP", queue: "UP" } } },
+      PAYMENT: { m: "POST", a: "T", https: true, host: "api.contoh.local", port: "", path: "/v1/payment", eng: "C",
+                 desc: "Kirim pembayaran", tok: "TOKEN", ext: "",
+                 body: '{"trxId":"TEST0001","amount":"10000","currency":"IDR"}',
+                 resp: { status: "SUCCESS", code: "00", message: "Transaksi diterima",
+                         data: { trxId: "TEST0001", refNo: "REF20261118000123", amount: "10000", currency: "IDR",
+                                 postingDate: "2026-11-18",
+                                 beneficiary: { bank: "BANK CONTOH", account: "1234****890", name: "BUDI SANTOSO" } },
+                         timestamp: "2026-11-18T14:05:31+07:00" } },
+      STATUS:  { m: "GET",  a: "T", https: true, host: "api.contoh.local", port: "", path: "/v1/status", eng: "A",
+                 desc: "Cek status trx", body: "", tok: "TOKEN", ext: "/TEST0001",
+                 resp: { trxId: "TEST0001", status: "COMPLETED", refNo: "REF20261118000123",
+                         history: [ { step: "RECEIVED", at: "14:05:31" }, { step: "POSTED", at: "14:05:32" } ] } },
+      TOKEN:   { m: "POST", a: "B", https: true, host: "api.contoh.local", port: "", path: "/oauth/token", eng: "A",
+                 desc: "Ambil access token", tok: "", ext: "", key: "access_token",
+                 body: "grant_type=client_credentials&scope=api",
+                 resp: { access_token: "eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJhczQwMCJ9.****", token_type: "Bearer", expires_in: 259200 } }
+    };
+    const IDS = Object.keys(CFG);
+
+    const esc = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const p = (s, n) => (String(s) + " ".repeat(n)).slice(0, n);
+    const ctr = (s, n) => { const l = Math.max(0, Math.floor((n - s.length) / 2)); return p(" ".repeat(l) + s, n); };
+    const hi = t => `<span class="hi">${esc(t)}</span>`;
+    const cy = t => `<span class="cy">${esc(t)}</span>`;
+    const inp = t => `<span class="in">${esc(t)}</span>`;
+    const ln = h => `<div class="ln">${h}</div>`;
+    const fk = (k, label) => `<button type="button" class="fk" data-fk="${k}">${esc(label)}</button>`;
+    const hdr = title => ln(hi(p(" HTTPMNT", 20)) + hi(ctr(title, 46)) + hi(p(" ".repeat(6) + tgl, 14)));
+    const wrap = (t, w) => { const out = []; for (let i = 0; i < t.length; i += w) out.push(t.slice(i, i + w)); return out.length ? out : [""]; };
+    const warnai = line => esc(line)
+      .replace(/^(\s*)"([^"]+)":/, '$1<span class="hi">"$2"</span>:')
+      .replace(/: (-?\d+(\.\d+)?|true|false|null)(,?)$/, ': <span class="n">$1</span>$3');
+
+    const st = { scr: "list", id: "PAYMENT", body: "", msg: "", imported: false, token: "" };
+    const urlOf = c => (c.https ? "https://" : "http://") + c.host + (c.port ? ":" + c.port : "") + c.path;
+
+    function layar() {
+      const L = [];
+      if (st.scr === "list") {
+        L.push(hdr("Pengelolaan Config HTTP"), ln(""));
+        L.push(ln(" Mulai dari ID . . . . " + inp(p("", 10))), ln(""));
+        L.push(ln(" Ketik pilihan, tekan Enter."));
+        L.push(ln(cy("   2=Ubah   3=Salin   4=Hapus   5=Lihat   7=Tembak")), ln(""));
+        L.push(ln(hi(p(" Opt", 6) + p("Config ID", 12) + p("A", 3) + p("Metode", 8) + p("Auth", 6) + p("Host", 24) + "Deskripsi")));
+        const ids = st.imported ? IDS.concat(["PAYMENT2"]).sort() : IDS;
+        ids.forEach(id => {
+          const c = CFG[id] || CFG.PAYMENT;
+          const desc = id === "PAYMENT2" ? "Import dari curl" : c.desc;
+          const hint = (id === "PAYMENT" && !st.msg) ? " hint" : "";
+          L.push(ln("  " + `<button type="button" class="opt${hint}" data-opt="${id}" aria-label="7 = Tembak ${id}">_</button>` + "   " +
+            p(id, 10) + "  " + p("Y", 1) + "  " + p(c.m, 6) + "  " + p(c.a, 4) + "  " + p(c.host, 22) + "  " + p(desc, 18)));
+        });
+        while (L.length < 17) L.push(ln(""));
+        L.push(ln(p("", 72) + hi("Bottom")));
+        L.push(ln(hi(" " + st.msg)));
+        L.push(ln(" " + fk("F3", "F3=Keluar") + "  " + fk("F5", "F5=Refresh") + "  " + fk("F6", "F6=Tambah") + "  " + fk("F10", "F10=Import curl")));
+      }
+      if (st.scr === "import") {
+        const curl = "curl -X POST 'https://api.contoh.local/v1/payment' -H 'Content-Type: application/json' -H 'Accept: application/json' -H 'X-Request-ID: AS400-TEST-0001' -d '{\"trxId\":\"TEST0001\",\"amount\":\"10000\",\"currency\":\"IDR\"}'";
+        L.push(hdr("Import curl"), ln(""));
+        L.push(ln(" Config ID baru  . . . " + inp(p("PAYMENT2", 10))), ln(""));
+        L.push(ln(" Tempel perintah curl dari Postman, lalu tekan Enter:"));
+        wrap(curl, 76).forEach(r => L.push(ln("  " + inp(p(r, 76)))));
+        while (L.length < 13) L.push(ln("  " + inp(p("", 76))));
+        while (L.length < 18) L.push(ln(""));
+        L.push(ln(hi(" " + st.msg)));
+        L.push(ln(" " + fk("ENTER", "Enter=Proses") + "  " + fk("F3", "F3=Keluar") + "  " + fk("F12", "F12=Batal")));
+      }
+      if (st.scr === "send") {
+        const c = CFG[st.id];
+        L.push(hdr("Tembak Config"), ln(""));
+        L.push(ln(" Config ID . . . . : " + hi(p(st.id, 10)) + "  " + hi(p(c.m, 6)) + "  Engine " + hi(c.eng === "C" ? "C (curl PASE)" : "A (Axis)")));
+        L.push(ln(" URL . . . . . . . : " + hi(urlOf(c))), ln(""));
+        L.push(ln(" Tambahan path . . . " + inp(p(c.ext, 50))));
+        L.push(ln(" Token dari cfg  . . " + inp(p(c.tok, 10))), ln(""));
+        L.push(ln(" Body (kosong = body default config):"));
+        const rows = wrap(st.body, 76).slice(0, 6);
+        while (rows.length < 6) rows.push("");
+        rows.forEach(r => L.push(ln("  " + inp(p(r, 76)))));
+        while (L.length < 18) L.push(ln(""));
+        L.push(ln(hi(" " + st.msg)));
+        L.push(ln(" " + fk("ENTER", "Enter=Tembak") + "  " + fk("F9", "F9=Body default") + "  " + fk("F12", "F12=Kembali") + "  " + fk("F3", "F3=Keluar")));
+      }
+      if (st.scr === "result") {
+        const c = CFG[st.id];
+        L.push(hdr("Hasil Tembak"), ln(""));
+        L.push(ln(" Config ID . : " + hi(p(st.id, 10)) + "   HTTP . : " + `<span class="hi" id="emu-http">   </span>` + "   Rtn . : " + `<span class="hi" id="emu-rtn"> </span>`));
+        L.push(ln(" Extract . . : " + `<span class="hi" id="emu-ext"></span>`));
+        L.push(ln(" Pesan . . . : " + `<span class="hi" id="emu-pesan"></span>`), ln(""));
+        L.push(ln(" Response:"));
+        L.push(`<div class="resp" id="emu-resp" tabindex="0" aria-label="Response"></div>`);
+        L.push(ln(p("", 71) + `<span class="hi" id="emu-more">       </span>`));
+        L.push(ln(hi(" " + st.msg)));
+        L.push(ln(" " + fk("ENTER", "Enter=Kembali") + "  " + fk("PGUP", "PgUp") + "  " + fk("PGDN", "PgDn") + "  " + fk("F3", "F3=Keluar")));
+      }
+      emu.innerHTML = L.join("");
+      tabs.forEach(b => b.setAttribute("aria-selected", String(b.dataset.scr === st.scr)));
+    }
+
+    function tunjuk(scr, msg) { st.scr = scr; st.msg = msg || ""; layar(); }
+
+    function tembak(animasi) {
+      const c = CFG[st.id];
+      tunjuk("result", animasi ? "Mengirim request..." : "");
+      const box = document.getElementById("emu-resp");
+      const more = document.getElementById("emu-more");
+      const baris = JSON.stringify(c.resp, null, 2).split("\n").map(warnai);
+      const cekMore = () => { more.textContent = box.scrollTop + box.clientHeight >= box.scrollHeight - 2 ? " Bottom" : "More..."; };
+      box.addEventListener("scroll", cekMore);
+      const selesai = () => {
+        document.getElementById("emu-http").textContent = "200";
+        document.getElementById("emu-rtn").textContent = "0";
+        const ext = c.key ? c.resp[c.key] : "";
+        document.getElementById("emu-ext").textContent = ext.length > 60 ? ext.slice(0, 57) + "..." : ext;
+        document.getElementById("emu-pesan").textContent = "OK";
+        if (c.key) st.token = ext;
+        st.msg = c.key ? "Token sesi diperbarui. Config dengan Auth T memakai token ini." : "Selesai. Gulir response dengan PgUp/PgDn.";
+        emu.querySelectorAll(".ln")[emu.querySelectorAll(".ln").length - 2].innerHTML = hi(" " + st.msg);
+        box.scrollTop = 0;
+        cekMore();
+      };
+      if (!animasi || tenang) { box.innerHTML = baris.join("\n"); selesai(); return; }
+      let i = 0;
+      setTimeout(function tulis() {
+        box.innerHTML += (i ? "\n" : "") + baris[i];
+        box.scrollTop = box.scrollHeight;
+        cekMore();
+        i++;
+        if (i < baris.length) setTimeout(tulis, 70); else setTimeout(selesai, 250);
+      }, 400);
+    }
+
+    emu.addEventListener("click", e => {
+      const opt = e.target.closest(".opt");
+      if (opt) {
+        const id = opt.dataset.opt === "PAYMENT2" ? "PAYMENT" : opt.dataset.opt;
+        opt.textContent = "7";
+        opt.classList.remove("hint");
+        setTimeout(() => { st.id = id; st.body = ""; tunjuk("send", "Isian di layar ini hanya untuk satu kali tembak."); }, 250);
+        return;
+      }
+      const b = e.target.closest(".fk");
+      if (!b) return;
+      const k = b.dataset.fk;
+      if (st.scr === "list") {
+        if (k === "F10") tunjuk("import");
+        if (k === "F5") tunjuk("list", "Daftar diperbarui.");
+        if (k === "F6") tunjuk("list", "F6 membuka isian config baru, 5 halaman (koneksi, header, SSL, body, BI SNAP).");
+        if (k === "F3") tunjuk("list", "Di sistem asli, F3 keluar dari HTTPMNT.");
+      } else if (st.scr === "import") {
+        if (k === "ENTER") { st.imported = true; tunjuk("list", "Config PAYMENT2 dibuat dari curl: POST, 3 header, body JSON, engine C."); }
+        if (k === "F3" || k === "F12") tunjuk("list");
+      } else if (st.scr === "send") {
+        if (k === "ENTER") tembak(true);
+        if (k === "F9") { st.body = CFG[st.id].body; tunjuk("send", st.body ? "Body default disalin. Ubah dulu kalau perlu, lalu Enter." : "Config ini tidak punya body default."); }
+        if (k === "F12" || k === "F3") tunjuk("list");
+      } else if (st.scr === "result") {
+        const box = document.getElementById("emu-resp");
+        if (k === "PGDN") box.scrollBy({ top: box.clientHeight - 16, behavior: tenang ? "auto" : "smooth" });
+        if (k === "PGUP") box.scrollBy({ top: -(box.clientHeight - 16), behavior: tenang ? "auto" : "smooth" });
+        if (k === "ENTER") tunjuk("send", "Isian sama seperti sebelumnya. Ubah body lalu tembak lagi.");
+        if (k === "F3") tunjuk("list");
+      }
+    });
+
+    tabs.forEach(b => b.addEventListener("click", () => {
+      const s = b.dataset.scr;
+      if (s === "result") tembak(false);
+      else if (s === "send") { st.body = st.body || ""; tunjuk("send"); }
+      else tunjuk(s);
+    }));
+
+    layar();
+  })();
+
+  // ---------- PGP File Exchange: simulasi layar GPGMONR ----------
+  (function () {
+    const emu = document.getElementById("emu-pgp");
+    if (!emu) return;
+
+    const d = new Date();
+    const tgl = [d.getDate(), d.getMonth() + 1].map(x => String(x).padStart(2, "0")).join("/") + "/" + String(d.getFullYear()).slice(2);
+    const ymd = d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+
+    const esc = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const p = (s, n) => (String(s) + " ".repeat(n)).slice(0, n);
+    const ctr = (s, n) => { const l = Math.max(0, Math.floor((n - s.length) / 2)); return p(" ".repeat(l) + s, n); };
+    const sp = (cls, t) => `<span class="${cls}">${esc(t)}</span>`;
+    const ln = h => `<div class="ln">${h}</div>`;
+    const fk = (k, label) => `<button type="button" class="fk" data-fk="${k}">${esc(label)}</button>`;
+    const hdr = title => ln(sp("hi", p(" GPGMONR", 20)) + sp("hi", ctr(title, 46)) + sp("hi", p(" ".repeat(6) + tgl, 14)));
+    const warna = s => ({ SUKSES: "g", DIRETRY: "g", WARNING: "y", PROSES: "y", GAGAL: "r", OK: "g" }[s] || "hi");
+    const sha = "3f5a9c0e7b21d84f6a0c93e5b7d1f2a48c6e0b9d3a7f5e1c2b8d4a6f0e9c3b7a5d1f8e2c4b6a0d9e3f7c1b5a8d2e6f0c4b9a3d7e1f5c8b2a6d0e4f9c3b7a1d5e8f2c6";
+
+    const L = (no, t) => ymd + t.replace(/:/g, "") + "3382" + no;
+    const rows = [
+      { logid: L("01", "09:40:12"), time: "09:40", dir: "IN",  jobid: "MUTASI-GET",  file: "MUT_" + ymd + ".csv.pgp", sts: "SUKSES",
+        info: "-> MUT_" + ymd + ".csv", loc: "ARSIP: /pgp/in/archive/" + ymd + "/", job: "512340/PGPUSER/PGPGET",
+        steps: [["CARI_SHA", "OK", 0], ["AMBIL", "OK", 0], ["CEK_HASH", "OK", 0], ["DEKRIPSI", "OK", 0], ["KE_TARGET", "OK", 0], ["ARSIP", "OK", 0]],
+        msg: "File diterima dan didekripsi." },
+      { logid: L("02", "09:31:02"), time: "09:31", dir: "OUT", jobid: "LAPORAN-SND", file: "LAP_" + ymd + ".csv", sts: "GAGAL",
+        info: "ENKRIPSI rc=2: gpg: kunci publik partner sudah kedaluwarsa", loc: "ERROR: /pgp/out/error/" + L("02", "09:31:02") + "/", job: "512311/PGPUSER/PGPSND",
+        steps: [["AMBIL", "OK", 0], ["ENKRIPSI", "GAGAL", 2], ["KE_ERROR", "OK", 0]],
+        msg: "ENKRIPSI rc=2: gpg: kunci publik partner sudah kedaluwarsa", retry: "ok" },
+      { logid: L("03", "09:20:45"), time: "09:20", dir: "IN",  jobid: "MUTASI-GET",  file: "MUT_" + ymd + "B.csv.pgp", sts: "GAGAL",
+        info: "CEK_HASH rc=24: SHA512 TIDAK COCOK!", loc: "ERROR: /pgp/in/error/" + L("03", "09:20:45") + "/", job: "512298/PGPUSER/PGPGET",
+        steps: [["CARI_SHA", "OK", 0], ["AMBIL", "OK", 0], ["CEK_HASH", "GAGAL", 24], ["KE_ERROR", "OK", 0]],
+        msg: "CEK_HASH rc=24: SHA512 TIDAK COCOK! Hash partner 9b1e44...07ac", retry: "hash" },
+      { logid: L("04", "09:05:30"), time: "09:05", dir: "OUT", jobid: "LAPORAN-SND", file: "LAP_" + ymd + "A.csv", sts: "SUKSES",
+        info: "-> LAP_" + ymd + "A.csv.pgp + .sha512", loc: "ARSIP: /pgp/out/archive/" + ymd + "/", job: "512277/PGPUSER/PGPSND",
+        steps: [["AMBIL", "OK", 0], ["ENKRIPSI", "OK", 0], ["HASH", "OK", 0], ["KE_TARGET", "OK", 0], ["ARSIP", "OK", 0]],
+        msg: "File terkirim ke partner." },
+      { logid: L("05", "08:50:08"), time: "08:50", dir: "OUT", jobid: "REKON-SND",   file: "REK_" + ymd + ".csv", sts: "WARNING",
+        info: "ARSIP rc=41: file sudah terkirim, arsip gagal", loc: "WORK: /pgp/out/work/", job: "512250/PGPUSER/PGPSND",
+        steps: [["AMBIL", "OK", 0], ["ENKRIPSI", "OK", 0], ["HASH", "OK", 0], ["KE_TARGET", "OK", 0], ["ARSIP", "GAGAL", 41]],
+        msg: "ARSIP rc=41: file sudah terkirim, arsip gagal. Jangan di-retry." }
+    ];
+
+    const st = { scr: "list", opts: {}, sel: null, msg: "", busy: false };
+    const step = (r, i) => { const [h, m] = r.time.split(":").map(Number); const s = (Number(r.logid.slice(12, 14)) + i) % 60; return p(String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0"), 8); };
+
+    function layar() {
+      const out = [];
+      if (st.scr === "list") {
+        const n = s => rows.filter(r => r.sts === s).length;
+        out.push(hdr("Monitor PGP File Exchange"), ln(""));
+        out.push(ln(" Hari ini:  Sukses " + sp("g", p(n("SUKSES"), 3)) + "  Gagal " + sp("r", p(n("GAGAL"), 3)) + "  Warning " + sp("y", p(n("WARNING"), 3)) + "  Proses " + p(n("PROSES"), 3)));
+        out.push(ln(" Mulai . . " + sp("in", ymd) + "   Arah . . " + sp("in", "   ") + "   Status . . " + sp("in", p("", 7)) + "   JOBID . . " + sp("in", p("", 8))), ln(""));
+        out.push(ln(" Ketik pilihan, tekan Enter.   " + sp("cy", "2=Retry   5=Detail")), ln(""));
+        out.push(ln(sp("hi", p(" Opt", 6) + p("Jam", 7) + p("Arah", 6) + p("JOBID", 15) + p("File", 27) + "Status")));
+        rows.forEach((r, i) => {
+          const o = st.opts[i] || "_";
+          const hint = (r.retry === "ok" && !st.msg && !Object.keys(st.opts).length) ? " hint" : "";
+          out.push(ln("  " + `<button type="button" class="opt${hint}" data-row="${i}" aria-label="Opt ${esc(r.file)}">${o}</button>` + "   " +
+            p(r.time, 5) + "  " + p(r.dir, 4) + "  " + p(r.jobid, 13) + "  " + p(r.file, 25) + "  " + sp(warna(r.sts), r.sts)));
+          const cls = r.sts === "GAGAL" ? "r" : r.sts === "WARNING" ? "y" : "";
+          out.push(ln("        " + (cls ? sp(cls, p(r.info, 70)) : esc(p(r.info, 70)))));
+        });
+        while (out.length < 20) out.push(ln(""));
+        out.push(ln(sp("hi", " " + st.msg)));
+        out.push(ln(" " + fk("ENTER", "Enter=Proses") + "  " + fk("F5", "F5=Refresh") + "  " + fk("F3", "F3=Keluar")));
+      }
+      if (st.scr === "detail") {
+        const r = rows[st.sel];
+        const last = r.steps.filter(s => s[0] !== "KE_ERROR").slice(-1)[0][0];
+        out.push(hdr("Detail File"), ln(""));
+        out.push(ln(" LOGID . . . . : " + sp("hi", r.logid)));
+        out.push(ln(" JOBID . . . . : " + sp("hi", p(r.jobid, 14)) + "  Arah . : " + sp("hi", r.dir)));
+        out.push(ln(" Status  . . . : " + sp(warna(r.sts), r.sts)));
+        out.push(ln(" File  . . . . : " + sp("hi", r.file)));
+        out.push(ln(" Sekarang di . : " + sp("hi", r.loc)));
+        out.push(ln(" Job IBM i . . : " + sp("hi", p(r.job, 22)) + "  Step . : " + sp("hi", last)));
+        out.push(ln(" SHA512  . . . : " + sp("hi", r.sts === "SUKSES" || r.sts === "WARNING" || r.sts === "DIRETRY" ? sha.slice(0, 44) + "..." : (r.retry === "hash" ? sha.slice(0, 44) + "..." : ""))));
+        out.push(ln(" Pesan . . . . : " + sp(r.sts === "GAGAL" ? "r" : r.sts === "WARNING" ? "y" : "hi", r.msg)), ln(""));
+        out.push(ln(sp("hi", p(" Step", 15) + p("Status", 9) + p("RC", 5) + "Waktu")));
+        r.steps.forEach((s, i) => out.push(ln(" " + p(s[0], 14) + sp(warna(s[1]), p(s[1], 8)) + " " + p(s[2], 4) + " " + step(r, i))));
+        while (out.length < 20) out.push(ln(""));
+        out.push(ln(sp("hi", " " + st.msg)));
+        out.push(ln(" " + fk("F12", "F12=Kembali") + "  " + fk("F3", "F3=Keluar")));
+      }
+      emu.innerHTML = out.join("");
+    }
+
+    function proses() {
+      const keys = Object.keys(st.opts).map(Number).sort((a, b) => a - b);
+      if (!keys.length) { st.msg = "Ketik 5 atau 2 di kolom Opt dulu."; layar(); return; }
+      const i = keys[0], o = st.opts[i], r = rows[i];
+      st.opts = {};
+      if (o === "5") { st.sel = i; st.scr = "detail"; st.msg = ""; layar(); return; }
+      if (r.sts !== "GAGAL") { st.msg = "Cuma status GAGAL yang bisa di-retry."; layar(); return; }
+      if (r.retry === "hash") { st.msg = "Hash tidak cocok tidak boleh di-retry. Minta partner kirim ulang, lapor security."; layar(); return; }
+      st.busy = true; st.msg = "Retry diproses lewat GPGCALL sebagai PGPUSER..."; layar();
+      setTimeout(() => {
+        const now = new Date();
+        const t = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+        r.sts = "DIRETRY";
+        r.info = "Sudah di-retry, lihat baris terbaru.";
+        rows.unshift({ logid: L("06", t + ":10"), time: t, dir: r.dir, jobid: r.jobid, file: r.file, sts: "SUKSES",
+          info: "-> " + r.file + ".pgp + .sha512", loc: "ARSIP: /pgp/out/archive/" + ymd + "/", job: "512399/PGPUSER/GPGRETRY",
+          steps: [["AMBIL", "OK", 0], ["ENKRIPSI", "OK", 0], ["HASH", "OK", 0], ["KE_TARGET", "OK", 0], ["ARSIP", "OK", 0]],
+          msg: "Retry dari LOGID " + r.logid.slice(0, 14) + "..." });
+        st.busy = false;
+        st.msg = "Retry sukses (RC 0): " + r.file;
+        layar();
+      }, 900);
+    }
+
+    emu.addEventListener("click", e => {
+      if (st.busy) return;
+      const opt = e.target.closest(".opt");
+      if (opt) {
+        const i = Number(opt.dataset.row);
+        const next = { undefined: "5", "5": "2", "2": undefined }[st.opts[i]];
+        if (next) st.opts[i] = next; else delete st.opts[i];
+        st.msg = st.opts[i] ? `Opt ${st.opts[i]} di ${rows[i].file}. Klik Enter untuk proses.` : "";
+        layar();
+        return;
+      }
+      const b = e.target.closest(".fk");
+      if (!b) return;
+      const k = b.dataset.fk;
+      if (st.scr === "list") {
+        if (k === "ENTER") proses();
+        if (k === "F5") { st.opts = {}; st.msg = "Daftar diperbarui."; layar(); }
+        if (k === "F3") { st.msg = "Di sistem asli, F3 keluar dari GPGMONR."; layar(); }
+      } else {
+        if (k === "F12" || k === "F3") { st.scr = "list"; st.msg = ""; layar(); }
+      }
+    });
+
+    layar();
+  })();
+
+  // Animasi layar dilukis baris per baris
+  [...document.getElementById("screen").children].forEach((el, i) => el.style.setProperty("--i", i));
+
+  // Di laptop, kursor langsung siap di baris perintah
+  if (matchMedia("(pointer: fine)").matches && !location.hash) {
+    setTimeout(() => input.focus({ preventScroll: true }), 900);
+  }
+</script>
+</body>
+</html>
