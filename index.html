@@ -283,6 +283,26 @@
   /* Screenshot asli menutupi ilustrasi kalau filenya ada di folder img/ */
   .shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; z-index: 2; background: #f7f9f6; }
 
+  /* ---------- Bingkai TV (MasjidKu) ---------- */
+  .tv { width: min(100%, 420px); }
+  .tv-screen {
+    position: relative; aspect-ratio: 16 / 9;
+    border: 10px solid var(--ink); border-radius: 10px;
+    background: #0f1c16; overflow: hidden;
+    box-shadow: 0 24px 40px -24px rgba(18, 32, 26, .55);
+  }
+  .tv-stand { width: 34%; height: 12px; margin: 0 auto; background: linear-gradient(#9aa39d, #7c857f); border-radius: 0 0 8px 8px; }
+  .ui-tv { padding: 10px 12px; color: var(--paper); display: grid; grid-template-rows: auto 1fr auto auto; gap: 6px; font-size: 9px; }
+  .u-tv-top { display: flex; justify-content: space-between; color: #b9c7bd; font-weight: 600; }
+  .u-tv-main { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .u-tv-clock { font: 600 42px/1 var(--mono); letter-spacing: -.02em; color: var(--paper); }
+  .u-tv-next { color: var(--phos); font-weight: 600; font-size: 11px; text-align: right; }
+  .u-tv-times { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+  .u-tv-times div { background: rgba(255, 255, 255, .07); border-radius: 4px; padding: 4px 2px; text-align: center; color: #b9c7bd; }
+  .u-tv-times div.on { background: var(--phos-dim); color: #fff; }
+  .u-tv-times b { display: block; font-size: 11px; color: var(--paper); }
+  .u-tv-ticker { background: var(--phos-dim); color: #fff; border-radius: 3px; padding: 3px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
   /* ---------- Ilustrasi mini tiap aplikasi ---------- */
   .ui { position: absolute; inset: 0; padding: 26px 12px 12px; font-family: var(--sans); font-size: 10px; line-height: 1.35; color: var(--ink); }
   .ui p { margin: 0; }
@@ -977,29 +997,38 @@
           </div>
         </article>
 
-        <!-- BugarKu -->
-        <article class="app" data-repo="BugarKu">
+        <!-- MasjidKu -->
+        <article class="app" data-repo="MasjidKu">
           <figure class="stage">
-            <div class="phone">
-              <div class="ui" aria-hidden="true">
-                <p class="u-sm u-center">Latihan perut, gerakan 3 dari 6</p>
-                <div class="u-ring"><div><b>00:30</b><span class="u-sm">sisa waktu</span></div></div>
-                <p class="u-center" style="font-size:15px;font-weight:700">Plank</p>
-                <div class="u-sets"><i class="on"></i><i class="on"></i><i></i></div>
-                <div class="u-card"><p class="u-sm">Berikutnya</p><p><b>Crunch</b>, 15 kali</p></div>
-                <div class="u-btn">Jeda</div>
+            <div class="tv">
+              <div class="tv-screen">
+                <div class="ui ui-tv" aria-hidden="true">
+                  <div class="u-tv-top"><span>MasjidKu</span><span>Jakarta</span></div>
+                  <div class="u-tv-main"><b class="u-tv-clock">14:05</b><span class="u-tv-next">Ashar 01:10:24 lagi</span></div>
+                  <div class="u-tv-times">
+                    <div><span>Subuh</span><b>04:12</b></div>
+                    <div><span>Terbit</span><b>05:35</b></div>
+                    <div><span>Dzuhur</span><b>11:50</b></div>
+                    <div class="on"><span>Ashar</span><b>15:15</b></div>
+                    <div><span>Maghrib</span><b>18:07</b></div>
+                    <div><span>Isya</span><b>19:22</b></div>
+                  </div>
+                  <div class="u-tv-ticker">Kajian ba'da Maghrib setiap Kamis malam. Mohon luruskan dan rapatkan shaf.</div>
+                </div>
+                <img class="shot" src="masjidku.png" alt="MasjidKu" onerror="this.remove()">
               </div>
-              <img class="shot" src="bugarku.png" alt="BugarKu" onerror="this.remove()">
+              <div class="tv-stand"></div>
             </div>
           </figure>
-          <h3>BugarKu</h3>
-          <p class="meta">Android.</p>
-          <p class="desc" data-l="id">Panduan latihan olahraga di rumah untuk badan atas, lengan, perut, dan kaki.</p>
-          <p class="desc" data-l="en">A home workout guide for the upper body, arms, abs, and legs.</p>
+          <h3>MasjidKu</h3>
+          <p class="meta">Android TV.</p>
+          <p class="desc" data-l="id">Jadwal sholat digital untuk masjid yang berjalan langsung di Android TV, tanpa perangkat tambahan. Waktu sholat dihitung dengan metode Kemenag dan sudah dicocokkan dengan jadwal resmi Bimas Islam.</p>
+          <p class="desc" data-l="en">A digital prayer schedule for mosques that runs directly on an Android TV, with no extra hardware. Prayer times use the Indonesian Ministry of Religious Affairs method and were checked against the official schedule.</p>
           <ul class="feats">
-            <li data-l="id">Gambar gerakan untuk setiap latihan</li><li data-l="en">Illustrated moves for every exercise</li>
-            <li data-l="id">Pengingat jadwal latihan</li><li data-l="en">Workout reminders</li>
-            <li data-l="id">Tips mengurangi perut buncit</li><li data-l="en">Tips for reducing belly fat</li>
+            <li data-l="id">Alur menjelang adzan, adzan, iqamah, dan sholat, termasuk mode Jumat</li><li data-l="en">Countdown, adhan, iqamah and prayer flow, including a Friday mode</li>
+            <li data-l="id">Rekaman adzan dan tarhim bisa diatur sendiri</li><li data-l="en">Adhan and tarhim recordings you can set yourself</li>
+            <li data-l="id">Slide pengumuman, info kas, dan teks berjalan, diatur dari HP lewat panel ber-PIN</li><li data-l="en">Announcement slides, cash balance and a news ticker, managed from a phone through a PIN-protected panel</li>
+            <li data-l="id">Update otomatis lewat internet</li><li data-l="en">Automatic updates over the internet</li>
           </ul>
           <div class="actions">
             <a class="btn btn-primary" data-link="unduh"><span data-l="id">Unduh APK</span><span data-l="en">Download APK</span></a>
